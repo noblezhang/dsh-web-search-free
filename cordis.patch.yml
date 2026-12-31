@@ -11,4 +11,4 @@
         bing:
           market: cn
         searxng:
-          baseURL: https://searx.be
+          baseURL: https://searxng.world

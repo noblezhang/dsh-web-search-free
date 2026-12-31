@@ -1,6 +1,6 @@
-{
+﻿{
   "name": "@noblezhang/dsh-web-search-free",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Free multi-backend web search provider plugin for the DeepSeek Harness web seam (ctx.web): Bing, DuckDuckGo, SearXNG, Startpage, Brave and Mojeek. No API key, no local gateway.",
   "type": "module",

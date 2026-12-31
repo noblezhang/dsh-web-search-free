@@ -11,8 +11,8 @@
 | 标识 | 显示名 | 来源 | 需要配置 |
 |---|---|---|---|
 | `bing` | Bing（免费） | 抓取 Bing 网页结果 | 否 |
-| `duckduckgo` | DuckDuckGo（免费） | 抓取 DuckDuckGo 网页结果 | 否 |
-| `searxng` | SearXNG（免费） | 查询 SearXNG 实例的 JSON API | 设置 `searxng.baseURL` 为可达实例 |
+| `duckduckgo` | DuckDuckGo（免费） | 抓取 DuckDuckGo Lite 网页结果 | 否 |
+| `searxng` | SearXNG（免费） | 查询 SearXNG 实例的 JSON API | 设置 `searxng.baseURL` 为可达且启用 `format=json` 的实例（默认 `https://searxng.world`） |
 | `startpage` | Startpage（免费） | 抓取 Startpage 网页结果 | 否 |
 | `brave` | Brave Search（免费） | 抓取 Brave 搜索网页结果 | 否 |
 | `mojeek` | Mojeek（免费） | 抓取 Mojeek 网页结果 | 否 |
@@ -59,8 +59,8 @@ dsh plugin --profile desktop add github:noblezhang/dsh-web-search-free
 | `userAgent` | 桌面版 Chrome UA | 每次请求发送的 `User-Agent` |
 | `bing.baseURL` | `https://cn.bing.com/search` | Bing 搜索地址（查询串会追加） |
 | `bing.market` | `cn` | Bing 区域：`cn`（国内版，默认）或 `global`（国际版 `www.bing.com`） |
-| `duckduckgo.baseURL` | `https://html.duckduckgo.com/html/` | DuckDuckGo 搜索地址 |
-| `searxng.baseURL` | `https://searx.be` | SearXNG 实例地址 |
+| `duckduckgo.baseURL` | `https://lite.duckduckgo.com/lite/` | DuckDuckGo 搜索地址（Lite 端点；经典 `html.duckduckgo.com` 端点常返回反爬验证页） |
+| `searxng.baseURL` | `https://searxng.world` | SearXNG 实例地址（需允许 `format=json`） |
 | `startpage.baseURL` | `https://www.startpage.com/sp/search` | Startpage 搜索地址 |
 | `brave.baseURL` | `https://search.brave.com/search` | Brave 搜索地址 |
 | `mojeek.baseURL` | `https://www.mojeek.com/search` | Mojeek 搜索地址 |
@@ -69,5 +69,6 @@ dsh plugin --profile desktop add github:noblezhang/dsh-web-search-free
 
 - HTML 后端（Bing、DuckDuckGo、Startpage、Brave、Mojeek）解析的是站点当前布局；标记结构变化可能使其失效。
 - 属于页面抓取而非官方 API——大量使用可能被限流或封禁。
+- 搜索引擎越来越多地返回反爬挑战页（Anubis 工作量证明、验证码、HTTP 429）。当后端返回 0 条且页面是验证页时，插件会报错而不是返回空列表；这类后端在部分网络/VPN 出口下仍可能失败。
 - `searxng` 需要一个从你的网络可达的实例；把 `searxng.baseURL` 设为一个可达的即可。
 - 所有后端都不返回 `publishedAt`。

@@ -11,8 +11,8 @@ It ships six no-key search backends and lets you pick which one the built-in
 | Id | Display name | Source | Needs configuration |
 |---|---|---|---|
 | `bing` | Bing (free) | Scrapes Bing HTML results | No |
-| `duckduckgo` | DuckDuckGo (free) | Scrapes DuckDuckGo HTML results | No |
-| `searxng` | SearXNG (free) | Queries a SearXNG instance JSON API | Set `searxng.baseURL` to a reachable instance |
+| `duckduckgo` | DuckDuckGo (free) | Scrapes DuckDuckGo Lite HTML results | No |
+| `searxng` | SearXNG (free) | Queries a SearXNG instance JSON API | Set `searxng.baseURL` to a reachable instance with `format=json` enabled (default `https://searxng.world`) |
 | `startpage` | Startpage (free) | Scrapes Startpage HTML results | No |
 | `brave` | Brave Search (free) | Scrapes Brave Search HTML results | No |
 | `mojeek` | Mojeek (free) | Scrapes Mojeek HTML results | No |
@@ -60,8 +60,8 @@ These options live on the plugin row (`web-search-free`) in `cordis.patch.yml`:
 | `userAgent` | a desktop Chrome UA | `User-Agent` sent with each request |
 | `bing.baseURL` | `https://cn.bing.com/search` | Bing search URL (query is appended) |
 | `bing.market` | `cn` | Bing region: `cn` (domestic China site, default) or `global` (international `www.bing.com`) |
-| `duckduckgo.baseURL` | `https://html.duckduckgo.com/html/` | DuckDuckGo search URL |
-| `searxng.baseURL` | `https://searx.be` | SearXNG instance base URL |
+| `duckduckgo.baseURL` | `https://lite.duckduckgo.com/lite/` | DuckDuckGo search URL (Lite endpoint; the classic `html.duckduckgo.com` endpoint often returns an anti-bot challenge) |
+| `searxng.baseURL` | `https://searxng.world` | SearXNG instance base URL (must allow `format=json`) |
 | `startpage.baseURL` | `https://www.startpage.com/sp/search` | Startpage search URL |
 | `brave.baseURL` | `https://search.brave.com/search` | Brave Search URL |
 | `mojeek.baseURL` | `https://www.mojeek.com/search` | Mojeek search URL |
@@ -71,6 +71,7 @@ These options live on the plugin row (`web-search-free`) in `cordis.patch.yml`:
 - HTML backends (Bing, DuckDuckGo, Startpage, Brave, Mojeek) parse the site's current layout; markup
   changes can break them.
 - Scraping is not an official API — heavy use may be rate-limited or blocked.
+- Search engines increasingly serve anti-bot challenge pages (Anubis proof-of-work, captcha, HTTP 429). When a backend returns no results and the page is a challenge, the plugin reports an error instead of returning an empty list. Such backends may still fail on some networks/VPN exits.
 - `searxng` needs an instance reachable from your network; set `searxng.baseURL`
   to one that is.
 - No backend returns `publishedAt`.
