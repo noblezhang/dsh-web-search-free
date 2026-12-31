@@ -18,6 +18,26 @@ It ships four no-key search backends and lets you pick which one the built-in
 All enabled backends are registered when the plugin loads. The profile picks
 the one `web_search` uses through `web.searchProvider`.
 
+## Removed backends (1.3.0)
+
+Earlier versions also shipped `brave` and `mojeek`. Both were removed in 1.3.0
+because they could not return real results on the networks we tested. They are
+no longer registered; `brave` and `mojeek` in the `backends` config are ignored.
+
+- **Brave Search** — every search request returned **HTTP 429** with a
+  JavaScript-required captcha page ("Your request has been flagged as being
+  suspicious and Brave Search decided to schedule a captcha for you") and no
+  search results. Tested on multiple networks/VPN exits (including Canada) and
+  with different User-Agents, headers, and cookies fetched from the Brave home
+  page — same result. The 429 is rate limiting/captcha on the exit IP, not a
+  parser problem; the captcha is not bypassed.
+- **Mojeek** — on some networks it is unreachable (connection timeout or
+  `ECONNRESET`). On the Canadian route it is reachable, but every search
+  returns **HTTP 200 with an ALTCHA CAPTCHA page** (title `Captcha`; challenge
+  `PBKDF2/SHA-256`, cost 8000, 128-bit `keyPrefix`) instead of results. Solving
+  that proof-of-work would need ~2^128 attempts and it is a captcha mechanism,
+  so it is not solved or bypassed.
+
 ## How it works
 
 - Registers each enabled backend as a search provider via `ctx.web.registerSearchProvider`.
@@ -72,9 +92,8 @@ These options live on the plugin row (`web-search-free`) in `cordis.patch.yml`:
   is solved automatically (the plugin does the same SHA-256 work as the page's own JavaScript).
   Captcha-style challenges are **not** solved. When a backend returns no results and the page is
   a challenge, the plugin reports an error instead of returning an empty list.
-- Brave Search and Mojeek were removed in 1.3.0: on the tested networks Brave returned HTTP 429
-  and a captcha page, and Mojeek returned an ALTCHA CAPTCHA page. Unknown backend ids in the
-  `backends` config are ignored.
+- Brave Search and Mojeek are not included (see [Removed backends](#removed-backends-130)).
+  Unknown backend ids in the `backends` config are ignored.
 - `searxng` needs an instance reachable from your network; set `searxng.baseURL`
   to one that is.
 - No backend returns `publishedAt`.
