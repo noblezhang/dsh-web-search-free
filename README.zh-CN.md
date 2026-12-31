@@ -70,7 +70,7 @@ dsh plugin --profile desktop add github:noblezhang/dsh-web-search-free
 
 - HTML 后端（Bing、DuckDuckGo、Startpage、Brave、Mojeek）解析的是站点当前布局；标记结构变化可能使其失效。
 - 属于页面抓取而非官方 API——大量使用可能被限流或封禁。
-- 搜索引擎越来越多地返回反爬挑战页。Startpage 的 Anubis 工作量证明会自动求解（插件执行与该页面自身 JavaScript 相同的 SHA-256 计算）；**验证码式挑战不会被绕过**：Brave 在部分网络/VPN 出口下可能返回 HTTP 429 和验证码页面，Mojeek 在部分网络下可能不可达。当后端返回 0 条且页面是验证页时，插件会报错而不是返回空列表。
+- 搜索引擎越来越多地返回反爬挑战页。Startpage 的 Anubis 工作量证明会自动求解（插件执行与该页面自身 JavaScript 相同的 SHA-256 计算）；**验证码式挑战不会被绕过**：Brave 在部分网络/VPN 出口下可能返回 HTTP 429 和验证码页面，Mojeek 在部分网络下可能不可达或返回 ALTCHA 验证码页面。当后端返回 0 条且页面是验证页时，插件会报错而不是返回空列表。
 - `searxng` 需要一个从你的网络可达的实例；把 `searxng.baseURL` 设为一个可达的即可。
 - 所有后端都不返回 `publishedAt`。
 

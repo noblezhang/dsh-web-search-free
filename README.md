@@ -75,9 +75,9 @@ These options live on the plugin row (`web-search-free`) in `cordis.patch.yml`:
 - Search engines increasingly serve anti-bot challenge pages. Startpage's Anubis proof-of-work
   is solved automatically (the plugin does the same SHA-256 work as the page's own JavaScript).
   Captcha-style challenges are **not** solved: Brave may return HTTP 429 and a captcha page on
-  some networks/VPN exits, and Mojeek may be unreachable on some networks. When a backend returns
-  no results and the page is a challenge, the plugin reports an error instead of returning an
-  empty list.
+  some networks/VPN exits, and Mojeek may be unreachable or return its ALTCHA CAPTCHA page on
+  some networks. When a backend returns no results and the page is a challenge, the plugin
+  reports an error instead of returning an empty list.
 - `searxng` needs an instance reachable from your network; set `searxng.baseURL`
   to one that is.
 - No backend returns `publishedAt`.
