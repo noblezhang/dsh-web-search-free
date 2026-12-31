@@ -1,6 +1,6 @@
 # dsh-web-search-bing
 
-[简体中文](./README.zh-CN.md) | English
+[Chinese](./README.zh-CN.md) | English
 
 A free, no-key web search provider plugin for **DeepSeek Harness (dsh)**.
 
@@ -38,7 +38,7 @@ Then set the provider in the profile's `cordis.patch.yml`:
 ```
 
 Or use **Plugins > Built-in plugin settings > Web search and fetch** and choose
-**Bing 网页搜索（免费）** under **Search**.
+the **Bing** search provider under **Search**.
 
 ## Configuration
 
