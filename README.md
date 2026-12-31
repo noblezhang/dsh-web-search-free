@@ -3,7 +3,7 @@
 [Chinese](./README.zh-CN.md) | English
 
 A free, multi-backend web search provider plugin for **DeepSeek Harness (dsh)**.
-It ships three no-key search backends and lets you pick which one the built-in
+It ships six no-key search backends and lets you pick which one the built-in
 `web_search` tool uses — no API key, no local gateway, no credentials.
 
 ## Backends
@@ -13,6 +13,9 @@ It ships three no-key search backends and lets you pick which one the built-in
 | `bing` | Bing (free) | Scrapes Bing HTML results | No |
 | `duckduckgo` | DuckDuckGo (free) | Scrapes DuckDuckGo HTML results | No |
 | `searxng` | SearXNG (free) | Queries a SearXNG instance JSON API | Set `searxng.baseURL` to a reachable instance |
+| `startpage` | Startpage (free) | Scrapes Startpage HTML results | No |
+| `brave` | Brave Search (free) | Scrapes Brave Search HTML results | No |
+| `mojeek` | Mojeek (free) | Scrapes Mojeek HTML results | No |
 
 All enabled backends are registered when the plugin loads. The profile picks
 the one `web_search` uses through `web.searchProvider`.
@@ -43,25 +46,29 @@ Then pick the backend in the profile's `cordis.patch.yml`:
 ```
 
 Or use **Plugins > Built-in plugin settings > Web search and fetch** and choose
-the backend under **Search** (Bing, DuckDuckGo, or SearXNG).
+the backend under **Search** (any of the six backends).
 
 ## Configuration
 
-These options live on the plugin row (`web-search-bing`) in `cordis.patch.yml`:
+These options live on the plugin row (`web-search-free`) in `cordis.patch.yml`:
 
 | Field | Default | Meaning |
 |---|---|---|
-| `backends` | `[bing, duckduckgo, searxng]` | Which backends to register |
+| `backends` | `[bing, duckduckgo, searxng, startpage, brave, mojeek]` | Which backends to register |
 | `maxResults` | `10` | Results per search (capped at 10) |
 | `timeoutMs` | `15000` | Fetch timeout in ms |
 | `userAgent` | a desktop Chrome UA | `User-Agent` sent with each request |
 | `bing.baseURL` | `https://cn.bing.com/search` | Bing search URL (query is appended) |
+| `bing.market` | `cn` | Bing region: `cn` (domestic China site, default) or `global` (international `www.bing.com`) |
 | `duckduckgo.baseURL` | `https://html.duckduckgo.com/html/` | DuckDuckGo search URL |
 | `searxng.baseURL` | `https://searx.be` | SearXNG instance base URL |
+| `startpage.baseURL` | `https://www.startpage.com/sp/search` | Startpage search URL |
+| `brave.baseURL` | `https://search.brave.com/search` | Brave Search URL |
+| `mojeek.baseURL` | `https://www.mojeek.com/search` | Mojeek search URL |
 
 ## Limits
 
-- HTML backends (Bing, DuckDuckGo) parse the site's current layout; markup
+- HTML backends (Bing, DuckDuckGo, Startpage, Brave, Mojeek) parse the site's current layout; markup
   changes can break them.
 - Scraping is not an official API — heavy use may be rate-limited or blocked.
 - `searxng` needs an instance reachable from your network; set `searxng.baseURL`
