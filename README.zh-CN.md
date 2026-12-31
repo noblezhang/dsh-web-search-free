@@ -2,29 +2,36 @@
 
 [English](./README.md) | 简体中文
 
-一个用于 **DeepSeek Harness（dsh）** 的**免费、无需密钥**的网页搜索提供者插件。
+一个用于 **DeepSeek Harness（dsh）** 的**免费、多后端**网页搜索提供者插件。
+内置三个无需密钥的搜索后端，可选用其中的任意一个作为内置 `web_search` 工具的搜索来源
+——无需 API 密钥、无需本地网关、无需任何凭据。
 
-它直接抓取 **Bing** 的 HTML 结果，并注册为 `ctx.web` 搜索接缝（seam）中的一个提供者，
-因此内置的 `web_search` 工具在**没有 API 密钥、没有本地网关、没有 DeepSeek 凭据**的情况下也能工作
-——包括在 DuckDuckGo 和公共 SearXNG 实例不可达的网络环境（例如中国大陆）。
+## 支持的后端
+
+| 标识 | 显示名 | 来源 | 需要配置 |
+|---|---|---|---|
+| `bing` | Bing（免费） | 抓取 Bing 网页结果 | 否 |
+| `duckduckgo` | DuckDuckGo（免费） | 抓取 DuckDuckGo 网页结果 | 否 |
+| `searxng` | SearXNG（免费） | 查询 SearXNG 实例的 JSON API | 设置 `searxng.baseURL` 为可达实例 |
+
+插件加载时会注册所有启用的后端；profile 通过 `web.searchProvider` 指定 `web_search` 使用哪一个。
 
 ## 工作原理
 
-- 通过 `ctx.web.registerSearchProvider` 注册 id 为 `bing` 的搜索提供者。
-- 请求 `https://cn.bing.com/search?q=...&count=...`，并把自然结果
-  `<li class="b_algo">` 解析为 `{ url, title, snippet }` 来源。
+- 通过 `ctx.web.registerSearchProvider` 注册每个启用的后端。
+- 请求搜索结果并解析为 `{ url, title, snippet }` 来源。
 - 响应调用方的 `AbortSignal`；结果数量上限由 dsh 的 web 接缝统一约束。
 - 零运行时依赖；使用 Node 内置的全局 `fetch`。
 
 ## 安装
 
-在 dsh 中从本仓库安装 bundle，然后把它选为搜索提供者：
+在 dsh 中从本仓库安装 bundle：
 
 ```bash
 dsh plugin --profile desktop add github:noblezhang/dsh-web-search-bing
 ```
 
-再在 profile 的 `cordis.patch.yml` 中设置提供者：
+再在 profile 的 `cordis.patch.yml` 中指定后端：
 
 ```yaml
 - id: web
@@ -34,20 +41,26 @@ dsh plugin --profile desktop add github:noblezhang/dsh-web-search-bing
     searchProvider: bing
 ```
 
-或者在 **插件 > 内置插件设置 > Web 搜索与抓取** 的「搜索」里选择
-**Bing 网页搜索（免费）**。
+或者在 **插件 > 内置插件设置 > Web 搜索与抓取** 的「搜索」里选择后端
+（Bing、DuckDuckGo 或 SearXNG）。
 
 ## 配置项
 
+这些配置位于插件行 `web-search-bing` 的 `cordis.patch.yml` 中：
+
 | 字段 | 默认值 | 含义 |
 |---|---|---|
-| `baseURL` | `https://cn.bing.com/search` | Bing 搜索地址（查询串会追加） |
+| `backends` | `[bing, duckduckgo, searxng]` | 注册哪些后端 |
 | `maxResults` | `10` | 每次搜索的结果数（上限 10） |
 | `timeoutMs` | `15000` | 抓取超时（毫秒） |
 | `userAgent` | 桌面版 Chrome UA | 每次请求发送的 `User-Agent` |
+| `bing.baseURL` | `https://cn.bing.com/search` | Bing 搜索地址（查询串会追加） |
+| `duckduckgo.baseURL` | `https://html.duckduckgo.com/html/` | DuckDuckGo 搜索地址 |
+| `searxng.baseURL` | `https://searx.be` | SearXNG 实例地址 |
 
 ## 限制
 
-- 解析的是 Bing 当前的 HTML 布局；Bing 标记结构变化可能使其失效。
+- HTML 后端（Bing、DuckDuckGo）解析的是站点当前布局；标记结构变化可能使其失效。
 - 属于页面抓取而非官方 API——大量使用可能被限流或封禁。
-- 不返回 `publishedAt`（抓取视图里 Bing 未提供）。
+- `searxng` 需要一个从你的网络可达的实例；把 `searxng.baseURL` 设为一个可达的即可。
+- 所有后端都不返回 `publishedAt`。
