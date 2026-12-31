@@ -6,7 +6,7 @@
 
 import { apply } from '../lib/index.js'
 
-const ids = ['bing', 'duckduckgo', 'searxng', 'startpage', 'brave', 'mojeek']
+const ids = ['bing', 'duckduckgo', 'searxng', 'startpage']
 const strict = process.argv.includes('--strict')
 let failed = 0
 

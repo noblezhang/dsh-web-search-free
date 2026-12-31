@@ -1,11 +1,11 @@
 # @noblezhang/dsh-web-search-free — free multi-backend web search providers.
-# Registers Bing, DuckDuckGo, SearXNG, Startpage, Brave and Mojeek search
+# Registers Bing, DuckDuckGo, SearXNG and Startpage search
 # providers; the profile picks which one via web.searchProvider (e.g. `bing`).
 - insert:
     - id: web-search-free
       name: '@noblezhang/dsh-web-search-free'
       config:
-        backends: [bing, duckduckgo, searxng, startpage, brave, mojeek]
+        backends: [bing, duckduckgo, searxng, startpage]
         maxResults: 10
         timeoutMs: 15000
         maxResponseBytes: 5000000

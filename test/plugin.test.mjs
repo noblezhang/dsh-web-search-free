@@ -10,8 +10,6 @@ import {
   parseDuckDuckGoLiteHtml,
   parseSearXNGJson,
   parseStartpageHtml,
-  parseBraveHtml,
-  parseMojeekHtml,
 } from '../lib/index.js'
 
 function register(config) {
@@ -20,9 +18,9 @@ function register(config) {
   return providers
 }
 
-test('register 6 backends by default and dedupe/ignore unknown ids', () => {
-  assert.deepEqual(register({}).map((p) => p.id), ['bing', 'duckduckgo', 'searxng', 'startpage', 'brave', 'mojeek'])
-  assert.deepEqual(register({ backends: ['bing', 'bing', 'brave', 'unknown'] }).map((p) => p.id), ['bing', 'brave'])
+test('register 4 backends by default and dedupe/ignore unknown or removed ids', () => {
+  assert.deepEqual(register({}).map((p) => p.id), ['bing', 'duckduckgo', 'searxng', 'startpage'])
+  assert.deepEqual(register({ backends: ['bing', 'bing', 'duckduckgo', 'unknown', 'brave', 'mojeek'] }).map((p) => p.id), ['bing', 'duckduckgo'])
 })
 
 test('Config schema defaults, global market and invalid enum', () => {
@@ -84,11 +82,7 @@ test('Startpage parser uses result-link anchor and filters ad/tracking blocks', 
   assert.equal(r[0].snippet, 'Use DeepSeek Harness.')
 })
 
-test('Brave, Mojeek and SearXNG parsers', () => {
-  const brave = '<div class="snippet" data-type="web"><a class="heading" href="https://e.com/br">Br</a><div class="snippet-description">br desc</div></div>'
-  assert.equal(parseBraveHtml(brave, 5)[0].snippet, 'br desc')
-  const mojeek = '<li class="result"><a class="title" href="https://e.com/mj">Mj</a><p class="s">mj desc</p></li>'
-  assert.equal(parseMojeekHtml(mojeek, 5)[0].snippet, 'mj desc')
+test('SearXNG parser validates and maps results', () => {
   const json = parseSearXNGJson({ results: [{ url: 'https://x.com', title: 't', content: 'c' }, { url: 'ftp://bad' }] }, 5)
   assert.equal(json.length, 1)
   assert.equal(json[0].url, 'https://x.com')
@@ -120,7 +114,7 @@ test('anti-bot challenge page throws for HTML backends', async () => {
   const orig = globalThis.fetch
   globalThis.fetch = async () => new Response('<html>verify you are human</html>', { status: 200, headers: { 'content-type': 'text/html' } })
   try {
-    const p = register({ backends: ['brave'] })[0]
+    const p = register({ backends: ['bing'] })[0]
     await assert.rejects(() => p.search({ query: 'x' }), /anti-bot challenge/)
   } finally {
     globalThis.fetch = orig
