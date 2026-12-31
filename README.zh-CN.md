@@ -64,7 +64,7 @@ dsh plugin --profile desktop add github:noblezhang/dsh-web-search-free
 | `maxResponseBytes` | `5000000` | 响应体大小上限（字节），超过则拒绝 |
 | `userAgent` | 桌面版 Chrome UA | 每次请求发送的 `User-Agent` |
 | `bing.baseURL` | `https://cn.bing.com/search` | Bing 搜索地址（查询串会追加） |
-| `bing.market` | `cn` | Bing 区域：`cn`（国内版，默认）或 `global`（国际版 `www.bing.com`） |
+| `bing.market` | `cn` | Bing 端点预设：`cn` 使用 `https://cn.bing.com/search`（默认），`global` 使用 `https://www.bing.com/search` |
 | `duckduckgo.baseURL` | `https://lite.duckduckgo.com/lite/` | DuckDuckGo 搜索地址（Lite 端点；经典 `html.duckduckgo.com` 端点常返回反爬验证页） |
 | `searxng.baseURL` | `https://searxng.world` | SearXNG 实例地址（需允许 `format=json`） |
 | `startpage.baseURL` | `https://www.startpage.com/sp/search` | Startpage 搜索地址 |

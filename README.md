@@ -78,7 +78,7 @@ These options live on the plugin row (`web-search-free`) in `cordis.patch.yml`:
 | `maxResponseBytes` | `5000000` | Maximum response body size in bytes; larger responses are rejected |
 | `userAgent` | a desktop Chrome UA | `User-Agent` sent with each request |
 | `bing.baseURL` | `https://cn.bing.com/search` | Bing search URL (query is appended) |
-| `bing.market` | `cn` | Bing region: `cn` (domestic China site, default) or `global` (international `www.bing.com`) |
+| `bing.market` | `cn` | Bing endpoint preset: `cn` uses `https://cn.bing.com/search` (default), `global` uses `https://www.bing.com/search` |
 | `duckduckgo.baseURL` | `https://lite.duckduckgo.com/lite/` | DuckDuckGo search URL (Lite endpoint; the classic `html.duckduckgo.com` endpoint often returns an anti-bot challenge) |
 | `searxng.baseURL` | `https://searxng.world` | SearXNG instance base URL (must allow `format=json`) |
 | `startpage.baseURL` | `https://www.startpage.com/sp/search` | Startpage search URL |
