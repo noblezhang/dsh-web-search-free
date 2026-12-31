@@ -1,5 +1,7 @@
 # dsh-web-search-bing
 
+[简体中文](./README.zh-CN.md) | English
+
 A free, no-key web search provider plugin for **DeepSeek Harness (dsh)**.
 
 It scrapes **Bing**'s HTML results directly and registers a provider into the
