@@ -1,0 +1,9 @@
+# @local/dsh-web-search-bing — free Bing web search provider.
+# Inserts the provider into the profile and pins it via web.searchProvider below.
+- insert:
+    - id: web-search-bing
+      name: '@local/dsh-web-search-bing'
+      config:
+        baseURL: https://cn.bing.com/search
+        maxResults: 10
+        timeoutMs: 15000
