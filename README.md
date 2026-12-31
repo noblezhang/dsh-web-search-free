@@ -13,7 +13,7 @@ It ships six no-key search backends and lets you pick which one the built-in
 | `bing` | Bing (free) | Scrapes Bing HTML results | No |
 | `duckduckgo` | DuckDuckGo (free) | Scrapes DuckDuckGo Lite HTML results | No |
 | `searxng` | SearXNG (free) | Queries a SearXNG instance JSON API | Set `searxng.baseURL` to a reachable instance with `format=json` enabled (default `https://searxng.world`) |
-| `startpage` | Startpage (free) | Scrapes Startpage HTML results | No |
+| `startpage` | Startpage (free) | Scrapes Startpage HTML results; solves Startpage's Anubis proof-of-work challenge automatically | No |
 | `brave` | Brave Search (free) | Scrapes Brave Search HTML results | No |
 | `mojeek` | Mojeek (free) | Scrapes Mojeek HTML results | No |
 
@@ -57,6 +57,7 @@ These options live on the plugin row (`web-search-free`) in `cordis.patch.yml`:
 | `backends` | `[bing, duckduckgo, searxng, startpage, brave, mojeek]` | Which backends to register |
 | `maxResults` | `10` | Results per search (capped at 10) |
 | `timeoutMs` | `15000` | Fetch timeout in ms |
+| `maxResponseBytes` | `5000000` | Maximum response body size in bytes; larger responses are rejected |
 | `userAgent` | a desktop Chrome UA | `User-Agent` sent with each request |
 | `bing.baseURL` | `https://cn.bing.com/search` | Bing search URL (query is appended) |
 | `bing.market` | `cn` | Bing region: `cn` (domestic China site, default) or `global` (international `www.bing.com`) |
@@ -71,7 +72,28 @@ These options live on the plugin row (`web-search-free`) in `cordis.patch.yml`:
 - HTML backends (Bing, DuckDuckGo, Startpage, Brave, Mojeek) parse the site's current layout; markup
   changes can break them.
 - Scraping is not an official API — heavy use may be rate-limited or blocked.
-- Search engines increasingly serve anti-bot challenge pages (Anubis proof-of-work, captcha, HTTP 429). When a backend returns no results and the page is a challenge, the plugin reports an error instead of returning an empty list. Such backends may still fail on some networks/VPN exits.
+- Search engines increasingly serve anti-bot challenge pages. Startpage's Anubis proof-of-work
+  is solved automatically (the plugin does the same SHA-256 work as the page's own JavaScript).
+  Captcha-style challenges are **not** solved: Brave may return HTTP 429 and a captcha page on
+  some networks/VPN exits, and Mojeek may be unreachable on some networks. When a backend returns
+  no results and the page is a challenge, the plugin reports an error instead of returning an
+  empty list.
 - `searxng` needs an instance reachable from your network; set `searxng.baseURL`
   to one that is.
 - No backend returns `publishedAt`.
+
+## Testing
+
+Offline unit tests (no network, no API keys):
+
+```bash
+npm install
+npm test
+```
+
+Live smoke test against the real search sites (network-dependent; run it when you want to
+check which backends are reachable from your current network):
+
+```bash
+npm run test:live
+```

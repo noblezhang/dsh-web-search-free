@@ -13,7 +13,7 @@
 | `bing` | Bing（免费） | 抓取 Bing 网页结果 | 否 |
 | `duckduckgo` | DuckDuckGo（免费） | 抓取 DuckDuckGo Lite 网页结果 | 否 |
 | `searxng` | SearXNG（免费） | 查询 SearXNG 实例的 JSON API | 设置 `searxng.baseURL` 为可达且启用 `format=json` 的实例（默认 `https://searxng.world`） |
-| `startpage` | Startpage（免费） | 抓取 Startpage 网页结果 | 否 |
+| `startpage` | Startpage（免费） | 抓取 Startpage 网页结果；自动完成 Startpage 的 Anubis 工作量证明挑战 | 否 |
 | `brave` | Brave Search（免费） | 抓取 Brave 搜索网页结果 | 否 |
 | `mojeek` | Mojeek（免费） | 抓取 Mojeek 网页结果 | 否 |
 
@@ -56,6 +56,7 @@ dsh plugin --profile desktop add github:noblezhang/dsh-web-search-free
 | `backends` | `[bing, duckduckgo, searxng, startpage, brave, mojeek]` | 注册哪些后端 |
 | `maxResults` | `10` | 每次搜索的结果数（上限 10） |
 | `timeoutMs` | `15000` | 抓取超时（毫秒） |
+| `maxResponseBytes` | `5000000` | 响应体大小上限（字节），超过则拒绝 |
 | `userAgent` | 桌面版 Chrome UA | 每次请求发送的 `User-Agent` |
 | `bing.baseURL` | `https://cn.bing.com/search` | Bing 搜索地址（查询串会追加） |
 | `bing.market` | `cn` | Bing 区域：`cn`（国内版，默认）或 `global`（国际版 `www.bing.com`） |
@@ -69,6 +70,21 @@ dsh plugin --profile desktop add github:noblezhang/dsh-web-search-free
 
 - HTML 后端（Bing、DuckDuckGo、Startpage、Brave、Mojeek）解析的是站点当前布局；标记结构变化可能使其失效。
 - 属于页面抓取而非官方 API——大量使用可能被限流或封禁。
-- 搜索引擎越来越多地返回反爬挑战页（Anubis 工作量证明、验证码、HTTP 429）。当后端返回 0 条且页面是验证页时，插件会报错而不是返回空列表；这类后端在部分网络/VPN 出口下仍可能失败。
+- 搜索引擎越来越多地返回反爬挑战页。Startpage 的 Anubis 工作量证明会自动求解（插件执行与该页面自身 JavaScript 相同的 SHA-256 计算）；**验证码式挑战不会被绕过**：Brave 在部分网络/VPN 出口下可能返回 HTTP 429 和验证码页面，Mojeek 在部分网络下可能不可达。当后端返回 0 条且页面是验证页时，插件会报错而不是返回空列表。
 - `searxng` 需要一个从你的网络可达的实例；把 `searxng.baseURL` 设为一个可达的即可。
 - 所有后端都不返回 `publishedAt`。
+
+## 测试
+
+离线单元测试（不联网、无需密钥）：
+
+```bash
+npm install
+npm test
+```
+
+真实联网冒烟测试（依赖网络；用于确认当前网络下哪些后端可用）：
+
+```bash
+npm run test:live
+```
