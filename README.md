@@ -25,7 +25,7 @@ the one `web_search` uses through `web.searchProvider`.
 - Registers each enabled backend as a search provider via `ctx.web.registerSearchProvider`.
 - Fetches results and parses them into `{ url, title, snippet }` sources.
 - Honors the caller's `AbortSignal`; the dsh web seam enforces the result bound.
-- Zero runtime dependencies; uses Node's global `fetch`.
+- No bundled runtime dependencies; uses Node's global `fetch` and the `schemastery` package that DeepSeek Harness provides (for the settings schema).
 
 ## Install
 

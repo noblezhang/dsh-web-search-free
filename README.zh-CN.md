@@ -24,7 +24,7 @@
 - 通过 `ctx.web.registerSearchProvider` 注册每个启用的后端。
 - 请求搜索结果并解析为 `{ url, title, snippet }` 来源。
 - 响应调用方的 `AbortSignal`；结果数量上限由 dsh 的 web 接缝统一约束。
-- 零运行时依赖；使用 Node 内置的全局 `fetch`。
+- 无捆绑的运行时依赖；使用 Node 内置的全局 `fetch` 与 DeepSeek Harness 已提供的 `schemastery`（用于设置 schema）。
 
 ## 安装
 
