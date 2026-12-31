@@ -21,8 +21,8 @@
 
 早期版本还包含 `brave` 和 `mojeek`。这两个后端在 1.3.0 中被移除，原因是在我们测试过的网络中它们都无法返回真实结果。现在它们不再被注册，`backends` 配置中的 `brave` 和 `mojeek` 会被忽略。
 
-- **Brave Search** —— 每次搜索请求都返回 **HTTP 429** 和一个要求 JavaScript 的验证码页面（“Your request has been flagged as being suspicious and Brave Search decided to schedule a captcha for you”），没有任何搜索结果。在多个网络/VPN 出口（包括加拿大线路）下测试过，也换过不同的 User-Agent、请求头以及从 Brave 首页获取的 cookie —— 结果相同。HTTP 429 是出口 IP 被限流/触发验证码，不是解析器问题；该验证码不会被绕过。
-- **Mojeek** —— 在部分网络中不可达（连接超时或 `ECONNRESET`）。在加拿大线路上可以连上，但每次搜索都返回 **HTTP 200 的 ALTCHA 验证码页面**（标题 `Captcha`；挑战为 `PBKDF2/SHA-256`、cost 8000、128 位 `keyPrefix`）而不是搜索结果。求解该工作量证明需要约 2^128 次尝试，且它属于验证码机制，因此没有求解或绕过。
+- **Brave Search** —— 每次搜索请求都返回 **HTTP 429** 和一个要求 JavaScript 的验证码页面（“Your request has been flagged as being suspicious and Brave Search decided to schedule a captcha for you”），没有任何搜索结果。在多个网络环境下测试过，也换过不同的 User-Agent、请求头以及从 Brave 首页获取的 cookie —— 结果相同。HTTP 429 是网络请求被限流/触发验证码，不是解析器问题；该验证码不会被绕过。
+- **Mojeek** —— 在部分网络中不可达（连接超时或 `ECONNRESET`）。在部分网络下可以连上，但每次搜索都返回 **HTTP 200 的 ALTCHA 验证码页面**（标题 `Captcha`；挑战为 `PBKDF2/SHA-256`、cost 8000、128 位 `keyPrefix`）而不是搜索结果。求解该工作量证明需要约 2^128 次尝试，且它属于验证码机制，因此没有求解或绕过。
 
 ## 工作原理
 

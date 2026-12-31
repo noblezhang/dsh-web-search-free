@@ -1,5 +1,5 @@
 // Live smoke test for the free web search backends.
-// Network-dependent: which backends succeed depends on your network / VPN.
+// Network-dependent: which backends succeed depends on your network.
 //
 //   node test/live.mjs            # report only (exit 0)
 //   node test/live.mjs --strict   # exit 1 if any backend fails

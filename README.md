@@ -27,10 +27,10 @@ no longer registered; `brave` and `mojeek` in the `backends` config are ignored.
 - **Brave Search** — every search request returned **HTTP 429** with a
   JavaScript-required captcha page ("Your request has been flagged as being
   suspicious and Brave Search decided to schedule a captcha for you") and no
-  search results. Tested on multiple networks/VPN exits (including Canada) and
-  with different User-Agents, headers, and cookies fetched from the Brave home
-  page — same result. The 429 is rate limiting/captcha on the exit IP, not a
-  parser problem; the captcha is not bypassed.
+  search results. Tested on multiple networks and with different User-Agents,
+  headers, and cookies fetched from the Brave home
+  page — same result. The 429 is rate limiting/captcha from the network, not
+  a parser problem; the captcha is not bypassed.
 - **Mojeek** — on some networks it is unreachable (connection timeout or
   `ECONNRESET`). On the Canadian route it is reachable, but every search
   returns **HTTP 200 with an ALTCHA CAPTCHA page** (title `Captcha`; challenge
