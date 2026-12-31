@@ -12,11 +12,15 @@
     "lib",
     "cordis.patch.yml",
     "README.md",
-    "README.zh-CN.md"
+    "README.zh-CN.md",
+    "SECURITY.md"
   ],
   "license": "MIT",
   "engines": {
     "dsh": "^0.4.0-rc.2"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "^3.18.5"
   },
   "dsh": {
     "bundle": {
