@@ -1,4 +1,4 @@
-# dsh-web-search-bing
+# dsh-web-search-free
 
 [English](./README.md) | 简体中文
 
@@ -28,7 +28,7 @@
 在 dsh 中从本仓库安装 bundle：
 
 ```bash
-dsh plugin --profile desktop add github:noblezhang/dsh-web-search-bing
+dsh plugin --profile desktop add github:noblezhang/dsh-web-search-free
 ```
 
 再在 profile 的 `cordis.patch.yml` 中指定后端：

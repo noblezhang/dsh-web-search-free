@@ -1,5 +1,5 @@
 {
-  "name": "@local/dsh-web-search-bing",
+  "name": "@noblezhang/dsh-web-search-free",
   "version": "1.0.0",
   "private": true,
   "description": "Free multi-backend web search provider plugin for the DeepSeek Harness web seam (ctx.web): Bing, DuckDuckGo and SearXNG. No API key, no local gateway.",

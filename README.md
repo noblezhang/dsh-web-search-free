@@ -1,4 +1,4 @@
-# dsh-web-search-bing
+# dsh-web-search-free
 
 [Chinese](./README.zh-CN.md) | English
 
@@ -29,7 +29,7 @@ the one `web_search` uses through `web.searchProvider`.
 In dsh, install the bundle from this repository:
 
 ```bash
-dsh plugin --profile desktop add github:noblezhang/dsh-web-search-bing
+dsh plugin --profile desktop add github:noblezhang/dsh-web-search-free
 ```
 
 Then pick the backend in the profile's `cordis.patch.yml`:

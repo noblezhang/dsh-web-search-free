@@ -1,9 +1,9 @@
-# @local/dsh-web-search-bing — free multi-backend web search providers.
+# @noblezhang/dsh-web-search-free — free multi-backend web search providers.
 # Registers Bing, DuckDuckGo and SearXNG search providers; the profile picks
 # which one via web.searchProvider (e.g. `bing`).
 - insert:
-    - id: web-search-bing
-      name: '@local/dsh-web-search-bing'
+    - id: web-search-free
+      name: '@noblezhang/dsh-web-search-free'
       config:
         backends: [bing, duckduckgo, searxng]
         maxResults: 10
